@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ordenação</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f5f5;
+        }
+
+        .box-full {
+            width: 100%;
+        }
+
+        .container-box {
+            max-width: 100%;
+            margin: 0 auto 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 15px;
+        }
+
+        .item {
+            background: #e9ecef;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <div class="row">
+            <!-- COLUNA ESQUERDA -->
+            <div class="col-md-4">
+                <div class="container-box">
+
+                    <h5 class="mb-3">Ordenação de Números</h5>
+
+                    <!-- input -->
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <input type="number" id="valor" class="form-control" placeholder="Número"
+                                onkeydown="if(event.key === 'Enter') add()">
+                        </div>
+
+                        <div class="col-auto">
+                            <button class="btn btn-outline-secondary" onclick="add()">Adicionar</button>
+                        </div>
+                    </div>
+
+                    <!-- ações -->
+                    <div class="row g-2 mt-2">
+                        <div class="col-4">
+                            <select id="tipo" class="form-select">
+                                <option>Bubble Sort</option>
+                                <option>Selection Sort</option>
+                                <option>Quick Sort</option>
+                            </select>
+                        </div>
+
+                        <div class="col-auto">
+                            <button class="btn btn-outline-primary" onclick="ordenar()">Ordenar</button>
+                        </div>
+
+                        <div class="col-auto">
+                            <button class="btn btn-outline-secondary" onclick="misturar()">Misturar</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA -->
+            <div class="col-md-4">
+                <div class="container-box text-center">
+
+                    <h6 class="mb-3">Gerar Lista Númerica</h6>
+
+                    <button class="btn btn-outline-dark" onclick="gerarAleatorios()">
+                        Gerar Lista Aleatória
+                    </button>
+
+                </div>
+            </div>
+        </div>
+        <!-- LINHA 2 (LISTA) -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="container-box box-full">
+                    <h6 class="mb-2">LISTA</h6>
+                    <button id="btnLimpar" class="btn btn-outline-danger btn-sm mb-2" onclick="limparLista()"
+                        style="display:none;">
+                        Limpar Lista
+                    </button>
+                    <div id="valores" class="lista"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ordenando.js"></script>
+    <script src="lista.js"></script>
+
+    <script>
+
+        function add() {
+            var input = document.getElementById("valor");
+
+            if (input.value == "") return;
+
+            var valores = pegarValoresLista();
+            valores.push(Number(input.value));
+
+            atualizarLista(valores);
+
+            input.value = "";
+            atualizarVisibilidadeBotao();
+        }
+
+        function ordenar() {
+            var tipo = document.getElementById("tipo");
+            var valores = pegarValoresLista();
+
+            if (tipo.selectedIndex == 0) {
+                valores = bubble_sort(valores);
+            } else if (tipo.selectedIndex == 1) {
+                valores = selection_sort(valores);
+            } else {
+                valores = quick_sort(valores);
+            }
+
+            atualizarLista(valores);
+            atualizarVisibilidadeBotao();
+        }
+
+        function misturar() {
+            var valores = pegarValoresLista();
+            valores = shuffle(valores);
+
+            atualizarLista(valores);
+            atualizarVisibilidadeBotao();
+        }
+
+        function gerarAleatorios() {
+            gerarListaAleatoria();
+            atualizarVisibilidadeBotao();
+        }
+        function limparLista() {
+            var lista = document.getElementById("valores");
+            lista.innerHTML = "";
+
+            atualizarVisibilidadeBotao();
+        }
+        function atualizarVisibilidadeBotao() {
+    var lista = document.getElementById("valores");
+    var botao = document.getElementById("btnLimpar");
+
+    if (lista.children.length > 0) {
+        botao.style.display = "inline-block";
+    } else {
+        botao.style.display = "none";
+    }
+}
+
+    </script>
+
+</body>
+
+</html>
